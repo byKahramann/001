@@ -1,0 +1,20 @@
+1
+00:00:00,100 --> 00:00:02,594
+Kıymığı çıkarmasan ne olur?
+
+2
+00:00:02,544 --> 00:00:05,145
+Vücudun onu düşman sayar.
+
+3
+00:00:05,145 --> 00:00:08,024
+Bölge hemen kızarır ve şişer.
+
+4
+00:00:08,024 --> 00:00:11,227
+Akyuvarlar hücum eder, irin oluşur.
+
+5
+00:00:11,227 --> 00:00:14,921
+Yenilenen deri, kıymığı günler içinde dışarı iter.
+
