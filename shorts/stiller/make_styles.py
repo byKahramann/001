@@ -193,17 +193,21 @@ STYLES = [("1 · Neon Kor", "koyu, parlayan turuncu-kırmızı", s1),
           ("4 · Flat İnfografik", "açık zemin, kalın çizgi, eğlenceli", s4),
           ("5 · Kinetik Yazı", "dev yazı, yüksek kontrast", s5)]
 
-frames = []
-for name, desc, fn in STYLES:
-    im = fn(); im.save(f"{OUT}/stil_{name[0]}.png"); frames.append((name, desc, im))
+def make_sheet(styles, out_name):
+    frames = []
+    for name, desc, fn in styles:
+        im = fn(); im.save(f"{OUT}/stil_{name.split()[0]}.png"); frames.append((name, desc, im))
 
-# karşılaştırma sayfası
-tw, th, gap, top = 432, 768, 36, 170
-sheet = Image.new("RGB", (gap + len(frames) * (tw + gap), top + th + 60), (16, 14, 14)); sd = ImageDraw.Draw(sheet)
-for i, (name, desc, im) in enumerate(frames):
-    x = gap + i * (tw + gap)
-    sd.text((x, 50), name, font=inter(40, "ExtraBold"), fill=(255, 255, 255))
-    sd.text((x, 105), desc, font=inter(24, "Medium"), fill=(180, 170, 160))
-    sheet.paste(im.resize((tw, th), Image.LANCZOS), (x, top))
-sheet.save(f"{OUT}/stiller_karsilastirma.png")
-print("ok")
+    # karşılaştırma sayfası
+    tw, th, gap, top = 432, 768, 36, 170
+    sheet = Image.new("RGB", (gap + len(frames) * (tw + gap), top + th + 60), (16, 14, 14)); sd = ImageDraw.Draw(sheet)
+    for i, (name, desc, im) in enumerate(frames):
+        x = gap + i * (tw + gap)
+        sd.text((x, 50), name, font=inter(40, "ExtraBold"), fill=(255, 255, 255))
+        sd.text((x, 105), desc, font=inter(24, "Medium"), fill=(180, 170, 160))
+        sheet.paste(im.resize((tw, th), Image.LANCZOS), (x, top))
+    sheet.save(f"{OUT}/{out_name}")
+    print("ok")
+
+if __name__ == "__main__":
+    make_sheet(STYLES, "stiller_karsilastirma.png")
